@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.I. Mayster | Oleksandr Yavorskyi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #0a192f;
+        }
+
+        .bg-navy { background-color: #0a192f; }
+        .text-gold { color: #facc15; }
+        .bg-gold { background-color: #facc15; }
+        .border-gold { border-color: #facc15; }
+
+        .service-card:hover {
+            box-shadow: 0 0 25px rgba(250, 204, 21, 0.15);
+            border-color: rgba(250, 204, 21, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .table-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #facc15;
+            border-radius: 10px;
+        }
+
+        .fade-transition {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .mobile-call-btn {
+            box-shadow: 0 10px 25px -5px rgba(250, 204, 21, 0.4);
+        }
+
+        #lang-banner, .service-img {
+            transition: opacity 0.3s ease;
+        }
+
+        .benefit-icon {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.2) 0%, rgba(250, 204, 21, 0) 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-100 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-navy/90 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 text-gold text-2xl">
+                    <i class="fas fa-hammer"></i>
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tighter uppercase leading-none">S.I. <span class="text-gold">Mayster</span></span>
+                    <span class="text-[10px] text-gray-400 tracking-[0.2em] uppercase mt-1">Oleksandr Yavorskyi</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-6 mr-6 text-sm font-medium">
+                    <a href="#services" class="hover:text-gold transition-colors" id="nav-services">Usługi</a>
+                    <a href="#pricing" class="hover:text-gold transition-colors" id="nav-pricing">Cennik</a>
+                </div>
+                <div class="flex bg-white/10 rounded-full p-1 border border-white/5">
+                    <button onclick="setLanguage('pl')" id="btn-pl" class="px-4 py-1 rounded-full text-xs font-bold transition-all bg-gold text-navy shadow-lg">PL</button>
+                    <button onclick="setLanguage('ua')" id="btn-ua" class="px-4 py-1 rounded-full text-xs font-bold transition-all text-white hover:bg-white/5">UA</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-24 px-4 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gold/5 rounded-full blur-[120px] -z-10"></div>
+        <div class="container mx-auto text-center relative z-10 fade-transition" id="hero-content">
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
+                S.I. <span class="text-gold">Mayster</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gold font-medium mb-6 tracking-widest uppercase" id="hero-slogan">
+                Szybko • Solidnie • Dobre ceny
+            </p>
+            
+            <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-lg leading-relaxed" id="hero-intro">
+                Potrzebujesz transportu, pomocy przy przeprowadzce albo fachowca do drobnych prac? Zadzwoń – pomogę szybko i bez problemów!
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-12">
+                <a href="tel:+48575416193" class="w-full md:w-auto bg-gold text-navy px-10 py-5 rounded-2xl font-800 text-lg hover:scale-105 transition-all flex items-center justify-center gap-3 shadow-xl">
+                    <i class="fas fa-phone-alt"></i>
+                    <span class="font-bold">+48 575 416 193</span>
+                </a>
+                <a href="https://wa.me/48575416193" target="_blank" class="w-full md:w-auto bg-white/5 border border-white/10 px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp text-green-500 text-2xl"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+            
+            <div class="mb-16 text-gray-400 flex items-center justify-center gap-3">
+                <div class="p-2 bg-gold/10 rounded-lg">
+                    <i class="fas fa-location-dot text-gold"></i>
+                </div>
+                <span id="location-text" class="font-medium text-lg">Łódź i okolice</span>
+            </div>
+
+            <div class="flex justify-center">
+                <img id="lang-banner" 
+                     src="https://cdn.discordapp.com/attachments/659698381282738196/1499564066836840508/ChatGPT_Image_1_2026_._02_11_26.png?ex=69f5415e&is=69f3efde&hm=547e7a3f315569009dce4d62c36fffed8dc6a427a73d4cd54e1e6945ef0dbc0f&" 
+                     alt="S.I. Mayster Transport" 
+                     class="rounded-[2.5rem] border border-gold/20 shadow-2xl max-w-full md:max-w-4xl h-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-24 px-4 bg-white/[0.02]">
+        <div class="container mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4" id="services-title">Nasze Usługi</h2>
+                <div class="w-20 h-1 bg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 max-w-6xl mx-auto">
+                <div class="overflow-hidden rounded-3xl border border-gold/20 shadow-lg">
+                    <img id="service-img-left" src="https://cdn.discordapp.com/attachments/659698381282738196/1499568972301991936/ChatGPT_Image_1_2026_._02_20_31.png?ex=69f545ef&is=69f3f46f&hm=1e2442d9f7c741574c7653c0ad9055b94a80f1ebf4d2d6ec2e80e2a49b7934b2&" alt="Service Left" class="service-img w-full h-auto hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-3xl border border-gold/20 shadow-lg">
+                    <img id="service-img-center" src="https://cdn.discordapp.com/attachments/659698381282738196/1499568809751740516/ChatGPT_Image_1_2026_._02_22_10.png?ex=69f545c8&is=69f3f448&hm=adfbae85426714a424527734fa34f4ab877c7396321f41813f26a61811786282&" alt="Service Center" class="service-img w-full h-auto hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-3xl border border-gold/20 shadow-lg">
+                    <img id="service-img-right" src="https://cdn.discordapp.com/attachments/659698381282738196/1499569032381337630/ChatGPT_Image_1_2026_._02_20_07.png?ex=69f545fd&is=69f3f47d&hm=d996aa89023b991c2fc46f8718587f90b7aaa8592f0085135b64b7bb1466298b&" alt="Service Right" class="service-img w-full h-auto hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 items-stretch">
+                <!-- Card 1: Transport -->
+                <div class="service-card bg-navy border border-white/10 p-8 rounded-[2.5rem] transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center text-gold text-3xl mb-6 mx-auto">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center" id="service-1-title">Transport i Przeprowadzki</h3>
+                    <ul class="text-gray-400 mb-8 space-y-3 flex-grow" id="service-1-list">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Przeprowadzki mieszkań, domów i biur</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Transport mebli, sprzętu AGD/RTV</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Dostawa zakupów ze sklepów (IKEA itp.)</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Transport materiałów budowlanych</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Profesjonalne wnoszenie na piętra</span></li>
+                    </ul>
+                    <div class="w-full pt-6 border-t border-white/5 text-center">
+                        <div class="text-3xl font-extrabold text-gold leading-tight">90 zł</div>
+                        <div class="text-sm text-gray-500 mt-1 uppercase tracking-wider font-bold" id="km-10">do 10 km</div>
+                        <div class="mt-2 text-gray-400 font-medium">+ 4 zł / km</div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Złota Rączka -->
+                <div class="service-card bg-navy border border-white/10 p-8 rounded-[2.5rem] transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center text-gold text-3xl mb-6 mx-auto">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center" id="service-2-title">Złota Rączka</h3>
+                    <ul class="text-gray-400 mb-8 space-y-3 flex-grow" id="service-2-list">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Montaż i skręcanie mebli</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Drobne naprawy domowe</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Malowanie ścian i odświeżanie</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Demontaż i wynoszenie staryх mebli</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Utylizacja niepotrzebnych rzeczy</span></li>
+                    </ul>
+                    <div class="w-full pt-6 border-t border-white/5 text-center">
+                        <div class="text-3xl font-extrabold text-gold leading-tight">50 zł</div>
+                        <div class="text-sm text-gray-500 mt-1 uppercase tracking-wider font-bold" id="price-start">Ceny od</div>
+                        <div class="mt-2 text-transparent select-none font-medium">&nbsp;</div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Dlaczego Ja -->
+                <div class="service-card bg-gold/5 border border-gold/20 p-8 rounded-[2.5rem] transition-all duration-300 flex flex-col h-full">
+                    <div class="w-16 h-16 bg-gold text-navy rounded-2xl flex items-center justify-center text-3xl mb-6 mx-auto">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 text-center text-gold" id="benefits-title">Dlaczego ja?</h3>
+                    <div class="space-y-6 flex-grow">
+                        <div class="flex items-center gap-4">
+                            <div class="benefit-icon w-12 h-12 rounded-full flex items-center justify-center border border-gold/30 flex-shrink-0 text-gold">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white leading-none mb-1" id="benefit-1-t">Szybki przyjazd</p>
+                                <p class="text-xs text-gray-400" id="benefit-1-d">Pomoc даже в pilnych sytuacjach</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="benefit-icon w-12 h-12 rounded-full flex items-center justify-center border border-gold/30 flex-shrink-0 text-gold">
+                                <i class="fas fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white leading-none mb-1" id="benefit-2-t">Solidna praca</p>
+                                <p class="text-xs text-gray-400" id="benefit-2-d">Dokładność и dbałość o szczegóły</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="benefit-icon w-12 h-12 rounded-full flex items-center justify-center border border-gold/30 flex-shrink-0 text-gold">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white leading-none mb-1" id="benefit-3-t">Rozsądne ceny</p>
+                                <p class="text-xs text-gray-400" id="benefit-3-d">Uczciwe wyceny bez ukrytych kosztów</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Table Section -->
+    <section id="pricing" class="py-24 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4" id="table-title">Cennik Wnoszeń</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto" id="table-subtitle">Przejrzyste ceny za wnoszenie towarów o różnej wadзе na poszczególne piętra.</p>
+            </div>
+            
+            <div class="table-container overflow-x-auto rounded-[2rem] border border-white/10 bg-white/[0.01] shadow-2xl">
+                <table class="w-full text-left border-collapse min-w-[900px]">
+                    <thead>
+                        <tr class="bg-white/5 text-gold uppercase text-[11px] font-bold tracking-widest">
+                            <th class="p-6 border-b border-white/10" id="th-floor">Piętro</th>
+                            <th class="p-6 border-b border-white/10">0-50 kg</th>
+                            <th class="p-4 border-b border-white/10">50-100 kg</th>
+                            <th class="p-4 border-b border-white/10">100-400 kg</th>
+                            <th class="p-4 border-b border-white/10">400-800 kg</th>
+                            <th class="p-4 border-b border-white/10">800-1200 kg</th>
+                            <th class="p-4 border-b border-white/10">1200-1500 kg</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr class="hover:bg-white/5 transition-colors border-b border-white/5">
+                            <td class="p-6 font-semibold text-white" id="row-basement">Podpiwniczenie</td>
+                            <td class="p-6">22.5</td><td class="p-6">67.5</td><td class="p-6">112.5</td><td class="p-6">225</td><td class="p-6">337.5</td><td class="p-6">450</td>
+                        </tr>
+                        <tr class="bg-gold/[0.03] hover:bg-gold/[0.06] transition-colors border-b border-white/5">
+                            <td class="p-6 font-semibold text-white">Parter</td>
+                            <td class="p-6">15</td><td class="p-6">45</td><td class="p-6">75</td><td class="p-6">150</td><td class="p-6">225</td><td class="p-6">300</td>
+                        </tr>
+                        <script>
+                            const priceMatrix = [
+                                [22.5, 67.5, 112.5, 225, 337.5, 450],
+                                [30, 90, 150, 300, 450, 600],
+                                [37.5, 112.5, 187.5, 375, 562.5, 750],
+                                [45, 135, 225, 450, 675, 900],
+                                [52.5, 157.5, 262.5, 525, 787.5, 1050],
+                                [60, 180, 300, 600, 900, 1200],
+                                [67.5, 202.5, 337.5, 675, 1012.5, 1350],
+                                [75, 225, 375, 750, 1125, 1500],
+                                [82.5, 247.5, 412.5, 825, 1237.5, 1650],
+                                [90, 270, 450, 900, 1350, 1800]
+                            ];
+                            
+                            priceMatrix.forEach((row, i) => {
+                                document.write(`
+                                    <tr class="hover:bg-white/5 transition-colors border-b border-white/5">
+                                        <td class="p-6 font-semibold text-white"><span class="floor-num">${i+1}</span> <span class="floor-label">Piętro</span></td>
+                                        ${row.map(val => `<td class="p-6">${val}</td>`).join('')}
+                                    </tr>
+                                `);
+                            });
+                        </script>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-8 flex items-center justify-center gap-3 text-sm text-gray-400 bg-white/5 py-4 px-6 rounded-2xl border border-white/5 inline-flex mx-auto w-full md:w-auto">
+                <i class="fas fa-info-circle text-gold"></i>
+                <span id="elevator-note">Budynek z windą liczony jest jako 1-wsze piętro.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy border-t border-white/10 pt-20 pb-10 px-4">
+        <div class="container mx-auto text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
+                <div>
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                        <i class="fas fa-hammer text-gold text-2xl"></i>
+                        <span class="text-2xl font-black uppercase tracking-tighter text-white">S.I. <span class="text-gold">Mayster</span></span>
+                    </div>
+                    <p class="text-gray-400 max-w-xs" id="footer-desc">Szybka pomoc • Dobre ceny • Zadowoleni klienci. Twój zaufany partner w Łodzi.</p>
+                </div>
+                
+                <div class="flex flex-col items-center md:items-end gap-4">
+                    <p class="text-gold font-bold uppercase tracking-widest text-sm" id="footer-contact-t">Zadzwoń lub napisz SMS:</p>
+                    <a href="tel:+48575416193" class="text-3xl font-bold text-white hover:text-gold transition-colors tracking-tight">+48 575 416 193</a>
+                    <div class="flex gap-4">
+                        <a href="https://wa.me/48575416193" target="_blank" class="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 hover:bg-green-500 hover:text-white transition-all shadow-lg">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/5 text-center text-xs text-gray-500">
+                <p id="copyright">© 2024 S.I. Mayster - Oleksandr Yavorskyi. Wszelkie prawa zastrzeżone.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-50 md:hidden">
+        <a href="tel:+48575416193" class="mobile-call-btn w-16 h-16 bg-gold text-navy rounded-2xl flex items-center justify-center text-2xl transition-all active:scale-90">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <script>
+        const translations = {
+            pl: {
+                bannerSrc: "https://cdn.discordapp.com/attachments/659698381282738196/1499564066836840508/ChatGPT_Image_1_2026_._02_11_26.png?ex=69f5415e&is=69f3efde&hm=547e7a3f315569009dce4d62c36fffed8dc6a427a73d4cd54e1e6945ef0dbc0f&",
+                serviceImgLeft: "https://cdn.discordapp.com/attachments/659698381282738196/1499568972301991936/ChatGPT_Image_1_2026_._02_20_31.png?ex=69f545ef&is=69f3f46f&hm=1e2442d9f7c741574c7653c0ad9055b94a80f1ebf4d2d6ec2e80e2a49b7934b2&",
+                serviceImgCenter: "https://cdn.discordapp.com/attachments/659698381282738196/1499568809751740516/ChatGPT_Image_1_2026_._02_22_10.png?ex=69f545c8&is=69f3f448&hm=adfbae85426714a424527734fa34f4ab877c7396321f41813f26a61811786282&",
+                serviceImgRight: "https://cdn.discordapp.com/attachments/659698381282738196/1499569032381337630/ChatGPT_Image_1_2026_._02_20_07.png?ex=69f545fd&is=69f3f47d&hm=d996aa89023b991c2fc46f8718587f90b7aaa8592f0085135b64b7bb1466298b&",
+                heroSlogan: "Szybko • Solidnie • Dobre ceny",
+                heroIntro: "Potrzebujesz transportu, pomocy przy przeprowadzce albo fachowca do drobnych prac? Zadzwoń – pomogę szybko i bez problemów!",
+                locationText: "Łódź i okolice",
+                navServices: "Usługi",
+                navPricing: "Cennik",
+                servicesTitle: "Nasze Usługi",
+                service1Title: "Transport i Przeprowadzki",
+                service1List: `<li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Przeprowadzki mieszkań, domów i biur</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Transport mebli, sprzętu AGD/RTV</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Dostawa zakupów ze sklepów (IKEA itp.)</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Transport materiałów budowlanych</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Profesjonalne wnoszenie na piętra</span></li>`,
+                service2Title: "Złota Rączka",
+                service2List: `<li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Montaż i skręcanie mebli</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Drobne naprawy domowe</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Malowanie ścian i odświeżanie</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Demontaż i wynoszenie starych mebli</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Utylizacja niepotrzebnych rzeczy</span></li>`,
+                benefitsTitle: "Dlaczego ja?",
+                benefit1T: "Szybki przyjazd",
+                benefit1D: "Pomoc nawet в pilnych sytuacjach",
+                benefit2T: "Solidna praca",
+                benefit2D: "Dokładność i dbałość o szczegóлы",
+                benefit3T: "Rozsądne ceny",
+                benefit3D: "Uczciwe wyceny bez ukrytych kosztów",
+                km10: "do 10 km",
+                priceStart: "Ceny od",
+                tableTitle: "Cennik Wnoszeń",
+                tableSubtitle: "Przejrzyste ceny za wnoszenie towarów o różnej wadзе na poszczególne piętra.",
+                thFloor: "Piętro",
+                rowBasement: "Podpiwniczenie",
+                floorLabel: "Piętro",
+                elevatorNote: "Budynek z windą liczony jest jako 1-wsze piętro.",
+                footerDesc: "Szybka pomoc • Dobre ceny • Zadowoleni klienci. Twój zaufany partner w Łodzi.",
+                footerContactT: "Zadzwoń lub napisz SMS:",
+                copyright: "© 2024 S.I. Mayster - Oleksandr Yavorskyi. Wszelkie права zastrzeżone."
+            },
+            ua: {
+                bannerSrc: "https://cdn.discordapp.com/attachments/659698381282738196/1499561933517623296/ChatGPT_Image_1_2026_._00_23_51.png?ex=69f53f61&is=69f3ede1&hm=b3fd142f6268ff189647891e9226c30f09e526d6acf6db54db0611814e1e7c9d&",
+                serviceImgLeft: "https://cdn.discordapp.com/attachments/659698381282738196/1499569696054444202/ChatGPT_Image_1_2026_._00_20_04.png?ex=69f5469c&is=69f3f51c&hm=1b3d6086bce33feb8f92e7ca71a06f9ffe16fcb6b97b005812614b3cb3a87254&",
+                serviceImgCenter: "https://cdn.discordapp.com/attachments/659698381282738196/1499569674101325964/ChatGPT_Image_1_2026_._00_18_45.png?ex=69f54696&is=69f3f516&hm=c5c3ff4ea7a17174cdd3e49c4e475985bc2571f8b48cdc9f77ae84a30031cb0b&",
+                serviceImgRight: "https://cdn.discordapp.com/attachments/659698381282738196/1499569726978789406/ChatGPT_Image_1_2026_._00_21_08.png?ex=69f546a3&is=69f3f523&hm=4f9b2155250bb1822ff0b1fda0c23b8cc98ee71ec09780bcb5fcd8d73bcf5dcb&",
+                heroSlogan: "Швидко • Надійно • Хороші ціни",
+                heroIntro: "Потрібен транспорт, допомога при переїзді чи фахівець для дрібних робіт? Телефонуйте – допоможу швидко та без проблем!",
+                locationText: "Лодзь та околиці",
+                navServices: "Послуги",
+                navPricing: "Ціни",
+                servicesTitle: "Наші Послуги",
+                service1Title: "Транспорт та Переїзди",
+                service1List: `<li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Переїзди квартир, будинків та офісів</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Транспортування меблів та техніки</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Доставка покупок з магазинів (IKEA тощо)</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Перевезення будівельних матеріалів</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Професійне занесення на поверхи</span></li>`,
+                service2Title: "Золота Ручка",
+                service2List: `<li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Монтаж та збірка меблів</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Дрібний побутовий ремонт</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Фарбування стін та освіження інтер'єру</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Демонтаж та виніс старих меблів</span></li>
+                               <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i> <span>Вивіз непотрібних речей</span></li>`,
+                benefitsTitle: "Чому я?",
+                benefit1T: "Швидкий приїзд",
+                benefit1D: "Допомога навіть у термінових ситуаціях",
+                benefit2T: "Якісна робота",
+                benefit2D: "Точність та увага до деталей",
+                benefit3T: "Розумні ціни",
+                benefit3D: "Чесна оцінка без прихованих витрат",
+                km10: "до 10 км",
+                priceStart: "Ціни від",
+                tableTitle: "Прайс на занесення",
+                tableSubtitle: "Прозорі ціни за занесення товарів різної ваги на відповідні поверхи.",
+                thFloor: "Поверх",
+                rowBasement: "Підвал / Цоколь",
+                floorLabel: "Поверх",
+                elevatorNote: "Будинок з ліфтом рахується як 1-й поверх.",
+                footerDesc: "Швидка допомога • Добрі ціни • Задоволені клієнти. Ваш надійний партнер у Лодзі.",
+                footerContactT: "Дзвоніть або пишіть SMS:",
+                copyright: "© 2024 S.I. Mayster - Олександр Яворський. Всі права захищені."
+            }
+        };
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            const banner = document.getElementById('lang-banner');
+            const imgLeft = document.getElementById('service-img-left');
+            const imgCenter = document.getElementById('service-img-center');
+            const imgRight = document.getElementById('service-img-right');
+            
+            [banner, imgLeft, imgCenter, imgRight].forEach(img => img.style.opacity = '0');
+            
+            setTimeout(() => {
+                banner.src = t.bannerSrc;
+                imgLeft.src = t.serviceImgLeft;
+                imgCenter.src = t.serviceImgCenter;
+                imgRight.src = t.serviceImgRight;
+
+                document.getElementById('hero-slogan').textContent = t.heroSlogan;
+                document.getElementById('hero-intro').textContent = t.heroIntro;
+                document.getElementById('location-text').textContent = t.locationText;
+                document.getElementById('nav-services').textContent = t.navServices;
+                document.getElementById('nav-pricing').textContent = t.navPricing;
+                document.getElementById('services-title').textContent = t.servicesTitle;
+                
+                document.getElementById('service-1-title').textContent = t.service1Title;
+                document.getElementById('service-1-list').innerHTML = t.service1List;
+                document.getElementById('service-2-title').textContent = t.service2Title;
+                document.getElementById('service-2-list').innerHTML = t.service2List;
+                
+                document.getElementById('benefits-title').textContent = t.benefitsTitle;
+                document.getElementById('benefit-1-t').textContent = t.benefit1T;
+                document.getElementById('benefit-1-d').textContent = t.benefit1D;
+                document.getElementById('benefit-2-t').textContent = t.benefit2T;
+                document.getElementById('benefit-2-d').textContent = t.benefit2D;
+                document.getElementById('benefit-3-t').textContent = t.benefit3T;
+                document.getElementById('benefit-3-d').textContent = t.benefit3D;
+
+                document.getElementById('km-10').textContent = t.km10;
+                document.getElementById('price-start').textContent = t.priceStart;
+                document.getElementById('table-title').textContent = t.tableTitle;
+                document.getElementById('table-subtitle').textContent = t.tableSubtitle;
+                document.getElementById('th-floor').textContent = t.thFloor;
+                document.getElementById('row-basement').textContent = t.rowBasement;
+                document.getElementById('elevator-note').textContent = t.elevatorNote;
+                document.getElementById('footer-desc').textContent = t.footerDesc;
+                document.getElementById('footer-contact-t').textContent = t.footerContactT;
+                document.getElementById('copyright').textContent = t.copyright;
+
+                document.querySelectorAll('.floor-label').forEach(el => el.textContent = t.floorLabel);
+
+                document.getElementById('btn-pl').className = lang === 'pl' ? 'px-4 py-1 rounded-full text-xs font-bold transition-all bg-gold text-navy shadow-lg' : 'px-4 py-1 rounded-full text-xs font-bold transition-all text-white hover:bg-white/5';
+                document.getElementById('btn-ua').className = lang === 'ua' ? 'px-4 py-1 rounded-full text-xs font-bold transition-all bg-gold text-navy shadow-lg' : 'px-4 py-1 rounded-full text-xs font-bold transition-all text-white hover:bg-white/5';
+
+                [banner, imgLeft, imgCenter, imgRight].forEach(img => img.style.opacity = '1');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
